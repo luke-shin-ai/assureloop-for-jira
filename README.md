@@ -17,12 +17,21 @@ right. Those are stated on every surface, not discovered by a reviewer.
 
 ### How it scores against the judging rubric
 
-| Criterion | The evidence, in one line |
+Stage Two is judged on five criteria at equal weight, and a tie breaks on Technological Implementation.
+The bonus track is a separate prize, so it is listed on its own below the five.
+
+| Criterion (equal weight) | The evidence, in one line |
 |---|---|
 | **Technological Implementation** | 9 idempotent tables, 22 resolver keys, **625 assertions** (`npm run smoke`, no site needed), a Jira permission check as the first line of every write, a 6-second cap on every graph hop, retry isolation per call chain, and one deterministic verdict function shared by three surfaces |
 | **Design** | Five states that are the product logic (`VERIFIED / STALE / MISSING / NOT_VISIBLE / INCOMPLETE`), the four surfaces (issue panel, Control Room, Confluence macro, Rovo agent) share one visual language, empty and error states are designed (nothing to judge yet / cannot see this / not checked), and an empty site reaches a judged one in one click |
 | **Potential Impact** | 12 controls × 2-3 h of manual work per quarter is the **estimate** it replaces; what is measured is the read: 20 claims in 23 s, 37 pages no control claims found by the reverse scan |
 | **Innovation / Idea** | `MISSING` requires a read that finished and saw nothing; a claim over a population prints how much of it was read; a universal claim fails on one unqualified object; the app publishes what it does **not** guarantee; and the cross-product claim `approval_independence` has no REST answer: it queries the policy page's owner, that owner's team and the team membership from Teamwork Graph, and anchors those hops in the evidence trace with the observation time of each. Where that read does not come back, the claim says `not visible` instead of inventing a finding |
+| **Presentation** | A narrated 4:24 video in English with burned-in subtitles, 13 of its 15 shots the live product as captured on 2026-11-20: it opens on an approval that can prove who approved it, opens `Why?` for the read behind it, shows the five counters, names the stale runbook with its 1,936 days against a 180-day window, and closes on the audit pack, `Verify fingerprint -> VERIFIED MATCH` and the architecture. The same walkthrough runs with no install at the demo link below, so a judge can replay every step in a tab instead of taking the cut on trust |
+
+Bonus prize, entered on its own (not one of the five):
+
+| Bonus track | The evidence, in one line |
+|---|---|
 | **Best apps with Teamwork Graph integration** | 4 curated hop families + 1 persisted Cypher traversal + a scope ledger that records which scopes the run actually proved, and a scope-named `NOT_VISIBLE` when it could not |
 
 ### Where to look without installing anything

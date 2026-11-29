@@ -65,6 +65,8 @@ def main():
             errors = []
             page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
             page.on("pageerror", lambda e: errors.append(str(e)))
+            refused = []
+            page.on("response", lambda r: refused.append((r.status, r.url)) if r.status >= 400 else None)
             page.goto(target)
             page.wait_for_selector('[data-claim="AC-01/jira_work_item"]')
 
@@ -132,6 +134,17 @@ def main():
                 failures.append(f"{name}: {counters} counters rendered, expected 5")
             if errors:
                 failures.append(f"{name}: console errors {errors[:3]}")
+            # A page that names no icon makes the browser ask for /favicon.ico, and
+            # GitHub Pages answers 404: the first screen a reviewer opens carries a
+            # failed request. The served copy is where that shows; the file on disk
+            # is checked for the declaration itself.
+            icon = page.evaluate("() => !!document.querySelector('link[rel~=\"icon\"]')")
+            if not icon:
+                failures.append(f"{name}: the page declares no favicon, so the deploy answers /favicon.ico with 404")
+            if refused:
+                failures.append(f"{name}: {len(refused)} request(s) came back 4xx/5xx: {refused[:3]}")
+            elif target.startswith("http"):
+                print(f"  responses: no 4xx/5xx on this load")
 
             if shot and not args.only_shots:
                 page.click('[data-tab], #tab-pack')
