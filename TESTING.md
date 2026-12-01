@@ -385,6 +385,14 @@ npm run test:demo         # Playwright, 1440 / 1920 / 390x844: no horizontal scr
 forge lint                # manifest + code -> "No issues found" (needs `forge login`)
 ```
 
+`npm run check:claims` allows exactly one exception, and the exception carries a date. The
+install link serves production 2.1.0, a build smaller than the one in this repository, so the
+Devpost write-up quotes that build's own suite beside this one. Such a count is accepted only in
+a sentence that names 2.1.0, only while it matches the record for that build, and only until
+2026-12-21, by which time production and this repository should be one build and the write-up
+should state one number. A count that does not match the build it names fails, and so does the
+sentence once the date has passed.
+
 `npm run smoke` is what keeps the product's claims pinned rather than merely asserted:
 
 | Test file | Assertions | What it pins |
