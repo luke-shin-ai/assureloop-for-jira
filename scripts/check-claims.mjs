@@ -160,72 +160,14 @@ for (const [name, text] of Object.entries(glyphDocs)) {
 }
 if (!problems.length) ok('no public document points outside the repository (no ../, no /workspace/)');
 
-/**
- * A public document may quote a build the install link served while it differed from this one,
- * if the sentence it stands in names the build and the count is that build's own. Production
- * served 2.1.0 until 2026-12-01; the copy of the Devpost write-up beside this repository is the
- * text submitted on 2026-11-26, so a count in it still speaks for 2.1.0. Saying so with that
- * build's own numbers is the honest sentence, and this is the one place a number may disagree
- * with HEAD.
- *
- * It is a permission with a date, not a hole. A count that does not match the record for the
- * build it names fails like any other, and after `expires` the sentence itself fails: by then
- * the write-up states one number for the one build production serves.
- */
-const SERVED_BUILDS = [
-  {
-    label: 'production 2.1.0',
-    assertions: 489,
-    resolver_keys: 20,
-    expires: '2026-12-21',
-    because: 'the submitted Devpost write-up names the build the install link served until 2026-12-01',
-  },
-];
-const today = new Date().toISOString().slice(0, 10);
-
-const SENTENCE_END = /(?<=[.!?])\s+(?=[A-Z0-9*"(`])/g;
-
-/** The sentence a match sits in: a count belongs to the build its own sentence names. */
-function sentenceAround(text, index) {
-  const span = 400;
-  const leftFrom = Math.max(0, index - span);
-  const left = [...text.slice(leftFrom, index).matchAll(SENTENCE_END)].pop();
-  const start = left ? leftFrom + left.index + left[0].length : leftFrom;
-  const right = [...text.slice(index, index + span).matchAll(SENTENCE_END)][0];
-  const end = right ? index + right.index : Math.min(text.length, index + span);
-  return text.slice(start, end);
-}
-
-/**
- * True when the count was read against a named build (whether it passed or failed), so the
- * caller does not also report it against this build.
- */
-function creditedToServedBuild(name, text, index, field, value, label) {
-  const sentence = sentenceAround(text, index);
-  const build = SERVED_BUILDS.find((candidate) => sentence.includes(candidate.label));
-  if (!build) return false;
-  if (today > build.expires) {
-    fail(`${name} still credits ${build.label} with ${value} ${label}, past the ${build.expires} expiry (${build.because}): state one number`);
-    return true;
-  }
-  if (build[field] !== value) {
-    fail(`${name} says "${value} ${label}" for ${build.label}, whose own count is ${build[field]}`);
-    return true;
-  }
-  ok(`${name}: "${value} ${label}" reads as ${build.label}'s own count (${build.because})`);
-  return true;
-}
-
 /** Assert every "<n> assertions" in a document equals the measured total. */
 function checkAssertionTotals(name, text) {
   for (const match of text.matchAll(/(\d+)\s+assertions\b/g)) {
     if (Number(match[1]) === total) continue;
-    if (creditedToServedBuild(name, text, match.index, 'assertions', Number(match[1]), 'assertions')) continue;
     fail(`${name} says "${match[1]} assertions"; the suite runs ${total}`);
   }
   for (const match of text.matchAll(/(?<![\d/])(\d+)\/(\d+)(?![\d/])/g)) {
     if (Number(match[1]) === total && Number(match[2]) === total) continue;
-    if (creditedToServedBuild(name, text, match.index, 'assertions', Number(match[1]), 'assertions in a pass count')) continue;
     fail(`${name} says "${match[1]}/${match[2]}"; the suite runs ${total}/${total}`);
   }
 }
@@ -267,7 +209,6 @@ for (const [name, text] of Object.entries(docs)) {
     for (const match of body.matchAll(pattern)) {
       const value = Number(match[1] ?? match[2] ?? match[3]);
       if (Number.isFinite(value) && value !== expected) {
-        if (creditedToServedBuild(name, body, match.index, label.replace(/ /g, '_'), value, label)) continue;
         fail(`${name} says "${value} ${label}"; the code has ${expected}`);
       }
     }

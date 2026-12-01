@@ -547,9 +547,11 @@ external API, no container, no LLM billing.
   link was not re-signed and now serves this build.
 - **Still open:** the scope cleanup (the unused impersonation on `write:jira-work` and
   `read:confluence-content.all`), which needs a release willing to take a major version and
-  the re-approval that comes with it; and the Devpost write-up, whose 2026-11-26 text still
-  quotes production 2.1.0's figures beside this build's and is brought to one build in that
-  same edit.
+  the re-approval that comes with it.
+- ~~Bring the Devpost write-up to one build~~ done 2026-12-01: the story, the Testing
+  instructions and the AI-tools note name production 2.2.0 only, the two-build note is gone,
+  and the submission still reads `Submitted`. The copy of that text beside this repository
+  is now the text production serves, so `check:claims` allows no exception.
 - ~~W1: deploy + install on the demo site, seed Northwind Pay, run the G0 probes~~ done
   2026-11-18.
 - ~~STALE row, trace-SVG overlap/label clipping, Control Room scan button, macro render~~ done

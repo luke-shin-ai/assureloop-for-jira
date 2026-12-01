@@ -387,15 +387,11 @@ npm run test:demo         # Playwright, 1440 / 1920 / 390x844: no horizontal scr
 forge lint                # manifest + code -> "No issues found" (needs `forge login`)
 ```
 
-`npm run check:claims` allows exactly one exception, and the exception carries a date. The
-copy of the Devpost write-up that sits beside this repository is the text submitted on
-2026-11-26, when the install link still served production 2.1.0, a build smaller than this
-one, so that sentence quotes 2.1.0's own suite beside this build's. Such a count is
-accepted only in a sentence that names 2.1.0, only while it matches the record for that
-build, and only until 2026-12-21, by which time the write-up should state one number for
-the one build production serves. A count that does not match the build it names fails, and
-so does the sentence once the date has passed. A clone of this repository has no copy of
-that file and never sees the exception.
+`npm run check:claims` allows no exception. Production has served this build since
+2026-12-01, so the Devpost copy that sits beside this repository and the repository itself
+describe one build, and every count in either is read against it. A count that names another
+build, or that matches only another build's numbers, fails the check. A clone of this
+repository has no copy of that file, and the check simply does not see it.
 
 `npm run smoke` is what keeps the product's claims pinned rather than merely asserted:
 
