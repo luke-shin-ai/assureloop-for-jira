@@ -2,7 +2,7 @@
 
 **Codegeist 2026: Apps for Specialized Industries (finance)**
 **Bonus prize claimed: Best apps with Teamwork Graph integration**
-**Source version in this repository: 6.50** (not deployed yet); **deployed: development 6.48.0 and production 2.1.0** (2026-11-20T09:04:34Z), so 2.1.0 is the build an install link delivers. The fixes that are in 6.50 and not in 2.1.0 are listed in README §2.
+**Source version in this repository: 6.50**; **deployed: production 2.2.0 (this build) on 2026-12-01T01:27:04Z, development 6.48.0**, so this build is what an install link delivers.
 **Distribution: Sharing with anyone; installation link issued 2026-11-20** (it opens the Atlassian install page for the app, with the vendor details and the 13 scopes)
 App ID `ari:cloud:ecosystem::app/f671f494-1c70-40d1-a9e7-624b9d45ada2`
 
@@ -44,7 +44,8 @@ one is the auditee's problem.
 ## 1. Install
 
 The submission provides a Forge **installation link** (Developer Console -> Distribution -> Sharing, status **Sharing with anyone**) on the Devpost submission page. It was issued on
-2026-11-20 and points at the production deployment (2.1.0). Opening it requires a **site admin** on the target site, verified on
+2026-11-20 and points at the production deployment (2.2.0 since 2026-12-01, the build in
+this repository). Opening it requires a **site admin** on the target site, verified on
 2026-11-20 by opening the link, which renders the app's install page ("AssureLoop", "For Jira,
 Confluence", the vendor privacy policy and the 13 scopes). Use it, then:
 
@@ -73,7 +74,7 @@ a missing Teamwork Graph scope returns an **empty, successful** result, so most 
 | `write:jira-work` | Remediation issues and the claim label: only after a person presses **Close the gaps** |
 | `read:page:confluence` | Confluence v2 pages (`/wiki/api/v2/pages`) |
 | `read:space:confluence` | Confluence v2 spaces (`/wiki/api/v2/spaces`) |
-| `read:confluence-content.all` | Legacy Confluence v1 content API. Declared, **not called by current code**; it is removed in the first post-submission release together with the unused impersonation on `write:jira-work` (the reason is written beside the scope in `manifest.yml`) |
+| `read:confluence-content.all` | Legacy Confluence v1 content API. Declared, **not called by current code**; it is removed in a later release that takes a major version, together with the unused impersonation on `write:jira-work` (the reason is written beside the scope in `manifest.yml`) |
 | `read:graph:issue:jira` | `jiraSpaceWorkItems`: the population probe |
 | `read:graph:issue-comment:jira` | `jiraWorkItemComments`: approval comments |
 | `read:graph:project:jira` | The Jira space behind a work item |
@@ -93,7 +94,8 @@ is disclosed here rather than left for you to find.
 `storage:app`; the manifest declares **no** `permissions.external.fetch`, no custom container, no
 `rovo:mcp` server, no Forge LLM call. Every request the code makes goes to an Atlassian API. On
 2026-11-20 `forge eligibility` reported the source version (6.48.0, development) **eligible for the
-Runs on Atlassian program**, and the production deployment reported the same for version 2.1.0. It is
+Runs on Atlassian program**, and the 2026-12-01 production deployment reported the same for
+version 2.2.0 as it went out. It is
 the same command you can run against the app if you have source access, and the same property
 Atlassian checks from the manifest.
 
@@ -386,12 +388,14 @@ forge lint                # manifest + code -> "No issues found" (needs `forge l
 ```
 
 `npm run check:claims` allows exactly one exception, and the exception carries a date. The
-install link serves production 2.1.0, a build smaller than the one in this repository, so the
-Devpost write-up quotes that build's own suite beside this one. Such a count is accepted only in
-a sentence that names 2.1.0, only while it matches the record for that build, and only until
-2026-12-21, by which time production and this repository should be one build and the write-up
-should state one number. A count that does not match the build it names fails, and so does the
-sentence once the date has passed.
+copy of the Devpost write-up that sits beside this repository is the text submitted on
+2026-11-26, when the install link still served production 2.1.0, a build smaller than this
+one, so that sentence quotes 2.1.0's own suite beside this build's. Such a count is
+accepted only in a sentence that names 2.1.0, only while it matches the record for that
+build, and only until 2026-12-21, by which time the write-up should state one number for
+the one build production serves. A count that does not match the build it names fails, and
+so does the sentence once the date has passed. A clone of this repository has no copy of
+that file and never sees the exception.
 
 `npm run smoke` is what keeps the product's claims pinned rather than merely asserted:
 

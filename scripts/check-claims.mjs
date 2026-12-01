@@ -161,16 +161,16 @@ for (const [name, text] of Object.entries(glyphDocs)) {
 if (!problems.length) ok('no public document points outside the repository (no ../, no /workspace/)');
 
 /**
- * A public document may quote the build the install link serves while that build differs
- * from this one, if the sentence it stands in names the build and the count is that
- * build's own. The install link serves production 2.1.0 until v6.50 is deployed there, so
- * a judge who installs gets a smaller app than the repository describes; saying so with
- * that build's own numbers is the honest sentence, and this is the one place a number may
- * disagree with HEAD.
+ * A public document may quote a build the install link served while it differed from this one,
+ * if the sentence it stands in names the build and the count is that build's own. Production
+ * served 2.1.0 until 2026-12-01; the copy of the Devpost write-up beside this repository is the
+ * text submitted on 2026-11-26, so a count in it still speaks for 2.1.0. Saying so with that
+ * build's own numbers is the honest sentence, and this is the one place a number may disagree
+ * with HEAD.
  *
- * It is a permission with a date, not a hole. A count that does not match the record for
- * the build it names fails like any other, and after `expires` the sentence itself fails:
- * by then the repository and production are one build and the page states one number.
+ * It is a permission with a date, not a hole. A count that does not match the record for the
+ * build it names fails like any other, and after `expires` the sentence itself fails: by then
+ * the write-up states one number for the one build production serves.
  */
 const SERVED_BUILDS = [
   {
@@ -178,7 +178,7 @@ const SERVED_BUILDS = [
     assertions: 489,
     resolver_keys: 20,
     expires: '2026-12-21',
-    because: 'the install link serves production 2.1.0 until v6.50 is deployed there',
+    because: 'the submitted Devpost write-up names the build the install link served until 2026-12-01',
   },
 ];
 const today = new Date().toISOString().slice(0, 10);

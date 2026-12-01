@@ -217,12 +217,15 @@ modules:
   function:
     - key: resolver
       handler: index.handler
-      # The Control Room's "Scan the registry" runs a whole-programme scan through this
-      # function: 23-26 s measured, against Forge's 25 s default. timeoutSeconds existed
-      # only on the scheduled trigger, so a manual scan on a larger site would have been
-      # cut off mid-read and shown as a failed fetch. 120 s leaves room for a bigger
-      # site than the demo's and still matches the scan's own per-hop caps.
-      timeoutSeconds: 120
+      # No timeoutSeconds here, and the absence is a measurement rather than an omission.
+      # A UI resolver is capped at 25 s by the platform and the cap cannot be extended:
+      # timeoutSeconds applies only to functions referenced solely by consumer or
+      # scheduledTrigger modules, so a declaration here is a number the platform ignores
+      # (and `forge lint` reports as an error, which it did until this build). The Control
+      # Room's "Scan the registry" therefore has to answer inside 25 s: 23-26 s measured
+      # on the demo site, with the scan's own per-hop caps doing the slicing so a slow hop
+      # comes back as a named INCOMPLETE instead of a cut-off read. The unattended scan
+      # keeps its 300 s below, because a scheduledTrigger function may ask for more.
     - key: get-evidence-fn
       handler: index.actionGetEvidence
     - key: explain-verdict-fn
