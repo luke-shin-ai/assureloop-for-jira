@@ -275,6 +275,8 @@ npm run build:ui    # esbuild -> static/*/main.js (committed as well)
 forge lint          # manifest + code: expects "No issues found"
 ```
 
+> **Note on `npm audit --omit=dev`:** the 7 reported advisories (2 moderate in `glob`/`minimatch`, 5 high in `prosemirror-view`) are transitive dependencies of Atlassian's `@forge/bridge` (`@atlaskit/adf-schema` -> `@atlaskit/editor-prosemirror`). Searching the built Custom UI bundles (`static/*/main.js`) and backend (`dist/`) confirms none of those packages are bundled, and AssureLoop renders no rich-text editor, so no runtime path is exposed.
+
 `npm run check:claims` is the script that keeps this README honest. It reads the numbers out of
 the code (controls and claims in `src/seed/northwind-pay.ts`, hashed fields in
 `src/audit/pack.ts`, scopes and modules in `manifest.yml`, resolver keys in `src/index.ts`, tables
