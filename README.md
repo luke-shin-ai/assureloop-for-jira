@@ -26,7 +26,7 @@ The bonus track is a separate prize, so it is listed on its own below the five.
 | **Design** | Five states that are the product logic (`VERIFIED / STALE / MISSING / NOT_VISIBLE / INCOMPLETE`), the four surfaces (issue panel, Control Room, Confluence macro, Rovo agent) share one visual language, empty and error states are designed (nothing to judge yet / cannot see this / not checked), and an empty site reaches a judged one in one click |
 | **Potential Impact** | 12 controls × 2-3 h of manual work per quarter is the **estimate** it replaces; what is measured is the read: 20 claims in 23 s, 37 pages no control claims found by the reverse scan |
 | **Innovation / Idea** | `MISSING` requires a read that finished and saw nothing; a claim over a population prints how much of it was read; a universal claim fails on one unqualified object; the app publishes what it does **not** guarantee; and the cross-product claim `approval_independence` has no REST answer: it queries the policy page's owner, that owner's team and the team membership from Teamwork Graph, and anchors those hops in the evidence trace with the observation time of each. Where that read does not come back, the claim says `not visible` instead of inventing a finding |
-| **Presentation** | A narrated 4:24 video in English with burned-in subtitles, 13 of its 15 shots the live product as captured on 2026-11-20: it opens on an approval that can prove who approved it, opens `Why?` for the read behind it, shows the five counters, names the stale runbook with its 1,936 days against a 180-day window, and closes on the audit pack, `Verify fingerprint -> VERIFIED MATCH` and the architecture. The same walkthrough runs with no install at the demo link below, so a judge can replay every step in a tab instead of taking the cut on trust |
+| **Presentation** | A narrated 2:56 video in English with burned-in subtitles, 13 shots of the live product as captured on 2026-11-20: it opens on the question a reviewer asks every quarter, opens `Why?` for the read behind it, shows the Control Room counters, names the stale runbook with its 1,936 days against a 180-day window, shows one Jira issue raised per gap, the 20 row Confluence audit pack and a recomputed fingerprint that reads `VERIFIED MATCH`, states what it does not verify, and closes on the architecture and the install. The same walkthrough runs with no install at the demo link below, so a judge can replay every step in a tab instead of taking the cut on trust |
 
 Bonus prize, entered on its own (not one of the five):
 
@@ -43,7 +43,7 @@ Everything below runs in a browser tab or a terminal, with no Atlassian site, no
 | The product itself: the Control Room's 20 claims, an Evidence panel with **Why?**, the audit pack, the trust boundary | `docs/demo/index.html` (open the file) or <https://luke-shin-ai.github.io/assureloop-for-jira/demo/>. Static HTML, no server, no build | 2 min |
 | The numbers in this README against the code that produces them | `npm run check:claims` | 30 s |
 | Every claim the engine rests on | `npm run smoke`: 625 assertions in 13 files, no site | 60 s |
-| The 4:24 demo, narrated | <https://youtu.be/h7eMQPS6ioI> (public) | 4 min |
+| The 2:56 demo, narrated | <https://youtu.be/9mKwmIOmWkM> (public) | 3 min |
 | The eight screenshots the submission uses | `docs/screenshots/` | 3 min |
 | The audit pack rendered by a real Confluence macro | the demo site, page `ITO/AC-01 audit pack` | 1 min |
 
