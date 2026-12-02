@@ -305,7 +305,7 @@ The smoke suite pins the claims the product rests on:
 ```bash
 npm run build:ui          # bundles the three Custom UI surfaces, from the repository root
 forge deploy
-forge site provision      # demo site (90 days); provision in early December
+forge site provision      # optional: a demo site of your own (90 days)
 forge install --demo-site
 ```
 

@@ -257,12 +257,18 @@ regulated payment institution with 12 controls (`AC-01` ... `AC-12`, 20 claims),
 refers to a real company, product or person.
 
 **The demo site is not the test environment; your install is.** It is listed here so you can check
-the video against the same numbers. If the site is re-provisioned (planned 2026-12-01, so its 90-day
-life covers the whole judging period), the URL and these values are updated in this document and on
-the submission page before the submission period closes.
+the video against the same numbers. It was not re-provisioned: its 90 days run to 2027-02-16, which
+already covers the whole judging period, and a new URL would have broken every link in the video,
+this document and the submission. The values below are therefore the 2026-11-20 measurement and
+stay dated to it.
 
-Values below were measured on the **production installation** on **2026-11-20** (version 2.1.0),
-except where a row says otherwise.
+A scan's counts follow the site's data at the moment it runs. The unattended daily scan re-reads
+the same site, so a count moves when the evidence behind a claim moves: a page ages out of its
+window, a comment is edited, an approval turns out to come from the person who raised the change.
+The structural numbers (claims, controls, hashed fields, queries) do not move, and §7 pins them.
+
+Values below were measured on the **production installation** on **2026-11-20** (version 2.1.0,
+the build production served then), except where a row says otherwise.
 
 | Where | What you see | Value |
 |---|---|---|

@@ -20,10 +20,10 @@
 #     inside a person's request, and the Confluence calls are the v2 page and space
 #     endpoints. They stay because a scope modification is a scope change, which Forge
 #     treats as a MAJOR version upgrade: the version this link serves is the version a
-#     judge installs, so the cleanup moves to the same release as the new build rather
-#     than making reviewers re-approve in between. That release is planned after
-#     2026-12-01, with the demo-site reissue. The same sentence is in README §8 and in
-#     the Devpost write-up, so a reviewer reading any one of the three finds it.
+#     judge installs, so the cleanup waits for a release after the submission period
+#     rather than making reviewers re-approve in between. 2.2.0, deployed 2026-12-01,
+#     ships the scopes untouched for exactly that reason. The same sentence is in README
+#     §8 and in the Devpost write-up, so a reviewer reading any one of the three finds it.
 #   * Each declared scope names its reader below, so a reviewer diffing the
 #     manifest against the code can see there is no scope theatre.
 #   * No egress is declared: the app talks to nothing outside Atlassian.
